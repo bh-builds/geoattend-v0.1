@@ -565,6 +565,7 @@
       min-height: 42px;
       align-items: center;
       justify-content: center;
+      gap: 7px;
       padding: 9px 12px;
       border: 0;
       border-radius: 10px;
@@ -574,6 +575,13 @@
       font-weight: 800;
       cursor: pointer;
       transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+    }
+
+    .buttons button .btn-icon {
+      display: block;
+      width: 16px;
+      height: 16px;
+      flex: 0 0 16px;
     }
 
     .buttons button:hover:not(:disabled) {
@@ -913,8 +921,22 @@
       </div>
       <div id="map" class="full"></div>
       <div class="buttons">
-        <button type="button" id="btnCheckIn" class="checkin" onclick="submitForm('checkin')">📍 Check In (Datang)</button>
-        <button type="button" id="btnCheckOut" class="checkout" onclick="submitForm('checkout')">🏁 Check Out (Pulang)</button>
+        <button type="button" id="btnCheckIn" class="checkin" onclick="submitForm('checkin')">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="10 17 15 12 10 7" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="15" y1="12" x2="3" y2="12" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Check In (Datang)</span>
+        </button>
+        <button type="button" id="btnCheckOut" class="checkout" onclick="submitForm('checkout')">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="16 17 21 12 16 7" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="21" y1="12" x2="9" y2="12" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Check Out (Pulang)</span>
+        </button>
       </div>
     </form>
 
