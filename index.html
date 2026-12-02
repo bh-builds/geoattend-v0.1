@@ -172,10 +172,7 @@
 
     .instructions {
       margin: 0;
-      padding: 10px 11px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.78);
-      border: 1px solid rgba(204, 231, 219, 0.85);
+      padding: 2px 0 0;
       color: #314e41;
       font-size: 11.2px;
       line-height: 1.55;
@@ -190,23 +187,20 @@
     .store-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
+      gap: 14px;
     }
 
     .store-chip {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 12px;
-      border: 1px solid #bfe2d2;
-      border-radius: 999px;
-      background: #eaf7f2;
+      padding: 4px 6px 4px 0;
       color: var(--brand-dark);
       font-size: 12.5px;
       font-weight: 800;
       line-height: 1.25;
       text-decoration: none;
-      transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
+      transition: color 150ms ease, opacity 150ms ease, transform 150ms ease;
     }
 
     .store-icon {
@@ -218,8 +212,8 @@
     }
 
     .store-chip:hover {
-      background: #dcf2e9;
-      border-color: #93ceb5;
+      color: var(--brand);
+      opacity: 0.88;
       transform: translateY(-1px);
     }
 
