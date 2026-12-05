@@ -7,91 +7,97 @@
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-<style>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    (function() {
+      try {
+        var saved = localStorage.getItem("geoattend_theme");
+        if (saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
     /* =========================================================
-1. Design tokens
+       GeoAttend-HKN62 Attendance Page Extensions (using style.css tokens)
        ========================================================= */
-    :root {
-      --brand: #168653;
-      --brand-teal: #009688;
-      --brand-dark: #0f6540;
-      --brand-deep: #0b4d32;
-      --brand-soft: #eaf7f0;
-      --brand-pale: #f5fbf7;
-      --ink: #172b3a;
-      --muted: #64748b;
-      --line: #d8e7df;
-      --surface: #ffffff;
-      --page: #f2f7f4;
-      --danger: #b42318;
-      --radius-sm: 9px;
-      --radius-md: 14px;
-      --radius-lg: 12px;
-      --shadow-card: 0 14px 38px rgba(17, 83, 54, 0.09);
-      --shadow-control: 0 4px 12px rgba(17, 83, 54, 0.10);
-      --font: "Plus Jakarta Sans", Arial, sans-serif;
-    }
-
-    /* =========================================================
-2. Base and page layout
-       ========================================================= */
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
-
     html {
-      min-height: 100%;
-      font-size: 14px;
       scroll-behavior: smooth;
     }
 
-    body {
+    body.attendance-page {
       display: flex;
       min-height: 100vh;
       justify-content: center;
       align-items: flex-start;
       margin: 0;
-      padding: 14px;
+      padding: 16px 14px 24px;
       background:
-        radial-gradient(circle at 8% 0%, rgba(22, 134, 83, 0.10), transparent 28rem),
-        radial-gradient(circle at 100% 20%, rgba(0, 150, 136, 0.08), transparent 24rem),
-        var(--page);
-      color: var(--ink);
-      font-family: var(--font);
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
+        radial-gradient(circle at 8% 0%, var(--primary-light), transparent 28rem),
+        radial-gradient(circle at 100% 20%, var(--emerald-bg), transparent 24rem),
+        var(--bg);
+      color: var(--text-main);
     }
 
     .card {
       position: relative;
-      width: min(100%, 425px);
+      width: min(100%, 432px);
       overflow: hidden;
-      padding: 18px 16px 16px;
-      border: 1px solid rgba(216, 231, 223, 0.95);
-      border-radius: 12px;
+      padding: 18px 18px 16px;
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--brand-teal);
+      border-radius: var(--radius-lg);
       background: var(--surface);
-      box-shadow: var(--shadow-card);
+      box-shadow: 0 14px 38px rgba(15, 23, 42, 0.08);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
 
-    .accent {
-      position: absolute;
-      inset: 0 0 auto;
-      height: 5px;
-      background: linear-gradient(90deg, #0f6540 0%, #168653 50%, #009688 100%);
+    html.dark .card {
+      border-top-color: var(--brand-cyan);
+      box-shadow: 0 18px 42px rgba(2, 6, 23, 0.65);
     }
 
-    /* =========================================================
-3. Banner & unified event hero card
-       ========================================================= */
+    /* Top utility bar with theme toggle */
+    .card-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 0 0 12px;
+    }
+
+    .card-brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--primary-text);
+    }
+
+    .card-brand-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--brand-teal);
+    }
+
+    html.dark .card-brand-dot {
+      background: var(--brand-cyan);
+    }
+
+    /* Banner & unified event hero card */
     .banner {
       display: block;
       width: 100%;
       height: auto;
       margin: 0 0 14px;
+      border: 1px solid var(--border);
       border-radius: var(--radius-md);
       object-fit: contain;
     }
@@ -99,12 +105,9 @@
     .event-card {
       margin: 0 0 16px;
       padding: 14px 14px 13px;
-      border: 1px solid #cce7db;
+      border: 1px solid var(--primary-border);
       border-radius: var(--radius-md);
-      background:
-        radial-gradient(circle at 100% 0%, rgba(0, 150, 136, 0.08), transparent 14rem),
-        linear-gradient(160deg, #effaf4 0%, #f7fcfa 60%, #eef8f6 100%);
-      box-shadow: 0 4px 14px rgba(15, 101, 64, 0.05);
+      background: linear-gradient(155deg, var(--primary-light) 0%, var(--surface) 62%, var(--emerald-bg) 100%);
       text-align: center;
     }
 
@@ -115,23 +118,22 @@
       gap: 5px;
       margin: 0 auto 10px;
       padding: 4px 11px;
-      border: 1px solid #c6e6d7;
+      border: 1px solid var(--primary-border);
       border-radius: 999px;
-      background: #ffffff;
-      color: var(--brand-dark);
+      background: var(--surface);
+      color: var(--primary-text);
       font-size: 11px;
       font-weight: 700;
-      box-shadow: 0 1px 3px rgba(15, 101, 64, 0.05);
     }
 
     .event-card h2,
     #eventTitle {
       margin: 0 auto 9px;
-      color: #027376;
-      font-size: clamp(18px, 3vw, 22px);
+      color: var(--primary-text);
+      font-size: clamp(17.5px, 3vw, 21px);
       font-weight: 800;
       line-height: 1.28;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.025em;
       text-align: center;
     }
 
@@ -148,40 +150,41 @@
       align-items: center;
       gap: 4px;
       padding: 3.5px 9px;
-      border: 1px solid #cde7db;
+      border: 1px solid var(--emerald-border);
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.85);
-      color: var(--brand-dark);
-      font-size: 10px;
+      background: var(--surface);
+      color: var(--emerald-text);
+      font-size: 10.5px;
       font-weight: 700;
       line-height: 1.3;
     }
 
     .meta-pill.is-open {
-      border-color: #dbe4ea;
-      background: #f8fafc;
-      color: #475569;
+      border-color: var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
     }
 
     .event-divider {
       height: 1px;
       margin: 0 0 11px;
       border: 0;
-      background: linear-gradient(90deg, transparent, #c7e5d6, transparent);
+      background: var(--border-strong);
+      opacity: 0.65;
     }
 
     .instructions {
       margin: 0;
       padding: 2px 0 0;
-      color: #314e41;
-      font-size: 11.2px;
-      line-height: 1.55;
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      line-height: 1.5;
       text-align: left;
     }
 
     .instructions-title {
       margin: 0 0 7px;
-      font-weight: 600;
+      font-weight: 500;
     }
 
     .store-links {
@@ -195,12 +198,12 @@
       align-items: center;
       gap: 6px;
       padding: 4px 6px 4px 0;
-      color: var(--brand-dark);
-      font-size: 12.5px;
-      font-weight: 800;
+      color: var(--primary-text);
+      font-size: 12px;
+      font-weight: 700;
       line-height: 1.25;
       text-decoration: none;
-      transition: color 150ms ease, opacity 150ms ease, transform 150ms ease;
+      transition: color 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
     }
 
     .store-icon {
@@ -212,18 +215,16 @@
     }
 
     .store-chip:hover {
-      color: var(--brand);
-      opacity: 0.88;
+      color: var(--primary-hover);
+      opacity: 0.9;
       transform: translateY(-1px);
     }
 
-    /* =========================================================
-4. Attendance form and input controls
-       ========================================================= */
+    /* Attendance form & input controls */
     #geoForm {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px 12px;
+      gap: 12px;
     }
 
     .group {
@@ -234,51 +235,48 @@
       grid-column: 1 / -1;
     }
 
-    label {
+    #geoForm label {
       display: block;
       margin: 0 0 5px;
-      color: #263c31;
-      font-size: 11px;
-      font-weight: 700;
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 600;
     }
 
-    input[type="text"],
-    input[type="tel"] {
+    #geoForm input[type="text"],
+    #geoForm input[type="tel"] {
       display: block;
       width: 100%;
       min-width: 0;
       min-height: 40px;
       padding: 8px 11px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      outline: none;
-      background: #fff;
-      color: var(--ink);
-      font-family: var(--font);
-      font-size: 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--input-bg);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
       font-weight: 500;
-      transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
     }
 
-    input::placeholder {
-      color: #94a3a0;
+    #geoForm input::placeholder {
+      color: var(--text-muted);
+      opacity: 0.75;
       font-weight: 400;
     }
 
-    input:focus-visible {
-      border-color: var(--brand);
-      box-shadow: 0 0 0 3px rgba(22, 134, 83, 0.12);
+    #geoForm input:focus-visible {
+      border-color: var(--primary-text);
+      box-shadow: 0 0 0 3px var(--focus-ring);
     }
 
-    /* =========================================================
-4b. Searchable Autocomplete Dropdown (Nama & NIP)
-       ========================================================= */
+    /* Searchable Autocomplete Dropdown (Nama & NIP) */
     .ac-wrap {
       position: relative;
     }
 
-    .ac-wrap input {
-      padding-right: 30px;
+    #geoForm .ac-wrap input {
+      padding-right: 32px;
     }
 
     .ac-search-icon {
@@ -288,7 +286,7 @@
       transform: translateY(-50%);
       width: 14px;
       height: 14px;
-      color: #8ba398;
+      color: var(--text-muted);
       pointer-events: none;
     }
 
@@ -304,10 +302,10 @@
       margin: 0;
       padding: 4px;
       list-style: none;
-      border: 1px solid #bfe2d2;
-      border-radius: 11px;
-      background: #ffffff;
-      box-shadow: 0 12px 28px rgba(15, 101, 64, 0.15);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      box-shadow: 0 12px 28px rgba(2, 6, 23, 0.16);
     }
 
     .ac-list.is-open {
@@ -316,9 +314,9 @@
 
     .ac-item {
       padding: 7px 9px;
-      border-radius: 8px;
+      border-radius: var(--radius-sm);
       cursor: pointer;
-      transition: background 120ms ease;
+      transition: background-color 0.12s ease;
     }
 
     .ac-item + .ac-item {
@@ -327,12 +325,12 @@
 
     .ac-item:hover,
     .ac-item.is-active {
-      background: #eaf7f1;
+      background: var(--primary-light);
     }
 
     .ac-name {
-      color: var(--ink);
-      font-size: 11.5px;
+      color: var(--text-main);
+      font-size: 12px;
       font-weight: 700;
       line-height: 1.3;
     }
@@ -342,24 +340,17 @@
       flex-wrap: wrap;
       gap: 6px;
       margin-top: 2px;
-      color: var(--muted);
-      font-size: 10px;
-      font-weight: 600;
+      color: var(--text-muted);
+      font-size: 10.5px;
+      font-weight: 500;
     }
 
     .ac-mark {
-      padding: 0 2px;
+      padding: 0 3px;
       border-radius: 3px;
-      background: #d2f1e2;
-      color: var(--brand-deep);
-      font-weight: 800;
-    }
-
-    .ac-empty {
-      padding: 8px 10px;
-      color: var(--muted);
-      font-size: 10.5px;
-      text-align: center;
+      background: var(--primary-light-hover);
+      color: var(--primary-text);
+      font-weight: 700;
     }
 
     .ac-filled-flash {
@@ -367,8 +358,8 @@
     }
 
     @keyframes ac-flash {
-      0% { background-color: #dff5ea; border-color: var(--brand); }
-      100% { background-color: #ffffff; border-color: var(--line); }
+      0% { background-color: var(--primary-light-hover); border-color: var(--primary-text); }
+      100% { background-color: var(--input-bg); border-color: var(--border-strong); }
     }
 
     /* Visually hidden native file input */
@@ -384,7 +375,7 @@
       border: 0;
     }
 
-    /* Custom Kemenkes green-teal upload button (adapted from Uiverse.io by SpatexDEV) */
+    /* Upload control aligned with style.css */
     .upload-wrapper {
       display: flex;
       flex-direction: column;
@@ -392,55 +383,51 @@
     }
 
     .upload-btn {
-      border: none;
       display: flex;
       width: 100%;
-      min-height: 44px;
-      padding: 0.75rem 1.5rem;
-      background: linear-gradient(135deg, #168653 0%, #009688 100%);
+      min-height: 42px;
+      padding: 0.7rem 1.25rem;
+      border: 1px solid var(--brand-teal);
+      border-radius: var(--radius-sm);
+      background: var(--brand-teal);
       color: #ffffff;
-      font-family: var(--font);
-      font-size: 0.78rem;
-      line-height: 1rem;
+      font-family: var(--font-sans);
+      font-size: 12px;
       font-weight: 700;
-      text-align: center;
-      cursor: pointer;
+      letter-spacing: 0.03em;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      vertical-align: middle;
       align-items: center;
       justify-content: center;
-      border-radius: 0.65rem;
+      gap: 8px;
+      cursor: pointer;
       user-select: none;
-      gap: 0.75rem;
-      box-shadow:
-        0 4px 10px -1px rgba(22, 134, 83, 0.28),
-        0 2px 4px -1px rgba(0, 150, 136, 0.16);
-      transition: all 0.35s ease;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
     }
 
     .upload-btn:hover {
       transform: translateY(-1px);
-      background: linear-gradient(135deg, #137649 0%, #008578 100%);
-      box-shadow:
-        0 10px 18px -3px rgba(22, 134, 83, 0.35),
-        0 4px 6px -2px rgba(0, 150, 136, 0.20);
+      background: var(--brand-teal-hover);
+      border-color: var(--brand-teal-hover);
+    }
+
+    html.dark .upload-btn:hover {
+      background: var(--brand-cyan);
+      border-color: var(--brand-cyan);
+      color: #020617;
     }
 
     .upload-btn:focus-visible {
-      outline: 3px solid rgba(0, 150, 136, 0.28);
+      outline: 3px solid var(--focus-ring);
       outline-offset: 2px;
     }
 
     .upload-btn:active {
-      opacity: 0.88;
       transform: translateY(0);
-      box-shadow: none;
     }
 
     .upload-btn svg {
-      width: 1.25rem;
-      height: 1.25rem;
+      width: 18px;
+      height: 18px;
       flex-shrink: 0;
     }
 
@@ -449,12 +436,12 @@
       align-items: center;
       gap: 6px;
       padding: 6px 10px;
-      border: 1px dashed #c8e3d6;
-      border-radius: 8px;
-      background: #f7fcf9;
-      color: #5b7268;
-      font-size: 10.5px;
-      font-weight: 600;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 500;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -462,14 +449,13 @@
 
     .file-status.has-file {
       border-style: solid;
-      border-color: #9ed4bc;
-      background: #eaf7f1;
-      color: var(--brand-dark);
+      border-color: var(--emerald-border);
+      background: var(--emerald-bg);
+      color: var(--emerald-text);
+      font-weight: 600;
     }
 
-    /* =========================================================
-5. Map header and GPS refresh control
-       ========================================================= */
+    /* Map header & GPS refresh button (reusing style.css .nav-btn aesthetics) */
     .map-head {
       display: flex;
       grid-column: 1 / -1;
@@ -483,36 +469,15 @@
       margin: 0;
     }
 
-    .refresh-btn {
-      display: inline-flex;
-      width: auto;
-      min-height: 30px;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 4px 9px;
-      border: 1px solid #d4ebde;
-      border-radius: 999px;
-      background: #f2faf5;
-      color: var(--brand-dark);
-      font-family: var(--font);
-      font-size: 10px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+    button.gps-refresh-btn {
+      min-height: 32px;
+      padding: 5px 10px;
+      font-size: 11.5px;
     }
 
-    .refresh-btn:hover:not(:disabled) {
-      transform: translateY(-1px);
-      border-color: #a9d8bd;
-      background: #e7f6ed;
-    }
-
-    .refresh-btn:disabled {
-      background: #f2faf5 !important;
-      color: var(--brand-dark);
+    button.gps-refresh-btn:disabled {
+      opacity: 0.7;
       cursor: wait;
-      opacity: 0.8;
     }
 
     .refresh-icon {
@@ -523,7 +488,7 @@
       transform-origin: 50% 50%;
     }
 
-    .refresh-btn.is-loading .refresh-icon {
+    .gps-refresh-btn.is-loading .refresh-icon {
       animation: gps-refresh-spin 0.85s linear infinite;
     }
 
@@ -537,14 +502,12 @@
       width: 100%;
       height: 195px;
       overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
       z-index: 1;
     }
 
-    /* =========================================================
-6. Check-in / check-out buttons and status
-       ========================================================= */
+    /* Check-in / Check-out action buttons */
     .buttons {
       display: grid;
       grid-column: 1 / -1;
@@ -561,14 +524,12 @@
       justify-content: center;
       gap: 7px;
       padding: 9px 12px;
-      border: 0;
-      border-radius: 10px;
-      color: #fff;
-      font-family: var(--font);
-      font-size: 11.5px;
-      font-weight: 800;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
       cursor: pointer;
-      transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
     }
 
     .buttons button .btn-icon {
@@ -580,36 +541,62 @@
 
     .buttons button:hover:not(:disabled) {
       transform: translateY(-1px);
-      box-shadow: var(--shadow-control);
-      filter: saturate(1.06);
     }
 
     .buttons button:focus-visible,
-    .refresh-btn:focus-visible {
-      outline: 3px solid rgba(22, 134, 83, 0.24);
+    .gps-refresh-btn:focus-visible {
+      outline: 3px solid var(--focus-ring);
       outline-offset: 2px;
     }
 
     .checkin {
-      background: linear-gradient(135deg, #168653, #24a66b);
+      background: var(--brand-teal);
+      border: 1px solid var(--brand-teal);
+      color: #ffffff;
+    }
+
+    .checkin:hover:not(:disabled) {
+      background: var(--brand-teal-hover);
+      border-color: var(--brand-teal-hover);
+    }
+
+    html.dark .checkin:hover:not(:disabled) {
+      background: var(--brand-cyan);
+      border-color: var(--brand-cyan);
+      color: #020617;
     }
 
     .checkout {
-      background: linear-gradient(135deg, #0f6540, #00897b);
+      background: var(--surface);
+      border: 1px solid var(--emerald-border);
+      color: var(--emerald-text);
+    }
+
+    .checkout:hover:not(:disabled) {
+      background: var(--emerald-bg);
+      border-color: var(--brand-emerald);
     }
 
     .buttons button:disabled {
-      background: #aab7b0 !important;
-      box-shadow: none;
+      background: var(--surface-subtle) !important;
+      border-color: var(--border) !important;
+      color: var(--text-muted) !important;
       cursor: not-allowed;
       transform: none;
+      opacity: 0.65;
     }
 
-    #status {
+    /* Inline form status bar (overrides style.css #status loader box) */
+    #status.form-status {
+      display: block;
       min-height: 18px;
       margin-top: 10px;
-      color: var(--muted);
-      font-size: 10.5px;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 11px;
       font-weight: 600;
       line-height: 1.45;
       text-align: center;
@@ -618,15 +605,14 @@
     .footer {
       margin-top: 14px;
       padding-top: 10px;
-      border-top: 1px solid #e7eee9;
-      color: var(--muted);
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
       font-size: 11px;
       text-align: center;
     }
 
-    /* =========================================================
-7. Result modal
-       ========================================================= */
+    /* Result modal */
     .modal {
       position: fixed;
       z-index: 9999;
@@ -635,18 +621,23 @@
       align-items: center;
       justify-content: center;
       padding: 14px;
-      background: rgba(23, 43, 58, 0.56);
-      backdrop-filter: blur(5px);
+      background: rgba(2, 6, 23, 0.58);
+      backdrop-filter: blur(4px);
     }
 
     .modal-box {
-      width: min(100%, 360px);
+      width: min(100%, 368px);
       padding: 20px 18px;
-      border: 1px solid rgba(255, 255, 255, 0.7);
-      border-radius: 18px;
-      background: #fff;
-      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.18);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--brand-teal);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      box-shadow: 0 22px 60px rgba(2, 6, 23, 0.35);
       text-align: center;
+    }
+
+    html.dark .modal-box {
+      border-top-color: var(--brand-cyan);
     }
 
     .modal-icon {
@@ -657,30 +648,33 @@
       justify-content: center;
       margin: 0 auto 10px;
       border-radius: 50%;
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 800;
     }
 
-    .success {
-      background: #eaf8f2;
-      color: var(--brand);
+    .modal-icon.success {
+      background: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
+      color: var(--emerald-text);
     }
 
-    .error {
-      background: #fff1f0;
-      color: var(--danger);
+    .modal-icon.error {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-text);
     }
 
     .modal-box h3 {
       margin: 0 0 6px;
-      font-size: 17px;
+      color: var(--text-main);
+      font-size: 16.5px;
       font-weight: 800;
     }
 
     .modal-box p {
       margin: 0 0 14px;
-      color: #52616b;
-      font-size: 11px;
+      color: var(--text-secondary);
+      font-size: 12px;
       line-height: 1.55;
       overflow-wrap: anywhere;
     }
@@ -691,46 +685,48 @@
       min-height: 40px;
       align-items: center;
       justify-content: center;
-      border: 0;
-      border-radius: 10px;
-      background: var(--brand);
-      color: #fff;
-      font-family: var(--font);
-      font-size: 12px;
-      font-weight: 800;
+      border: 1px solid var(--brand-teal);
+      border-radius: var(--radius-sm);
+      background: var(--brand-teal);
+      color: #ffffff;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 700;
       cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .modal-btn:hover {
+      background: var(--brand-teal-hover);
+      border-color: var(--brand-teal-hover);
     }
 
     .modal-btn.error-btn {
+      border-color: var(--danger);
       background: var(--danger);
     }
 
-    /* =========================================================
-8. Responsive layout
-       ========================================================= */
+    .modal-btn.error-btn:hover {
+      border-color: var(--danger-hover);
+      background: var(--danger-hover);
+    }
+
+    /* Responsive adjustments */
     @media (max-width: 640px) {
-      body {
+      body.attendance-page {
         display: block;
-        padding: 14px;
-        background: var(--page);
+        padding: 12px;
+        background: var(--bg);
       }
 
       .card {
         width: 100%;
-        min-height: calc(100vh - 28px);
-        padding: 16px 14px 20px;
-        border: 1px solid rgba(216, 231, 223, 0.95);
-        border-radius: 12px;
-        box-shadow: var(--shadow-card);
-      }
-
-      .accent {
-        height: 4px;
+        min-height: calc(100vh - 24px);
+        padding: 15px 14px 20px;
       }
 
       .banner {
         margin-bottom: 12px;
-        border-radius: 11px;
       }
 
       .event-card {
@@ -743,11 +739,11 @@
       }
 
       .meta-pill {
-        font-size: 9.8px;
+        font-size: 10px;
       }
 
       .instructions {
-        font-size: 10.8px;
+        font-size: 11px;
       }
 
       #geoForm {
@@ -762,8 +758,8 @@
         grid-column: 1 / -1;
       }
 
-      input[type="text"],
-      input[type="tel"] {
+      #geoForm input[type="text"],
+      #geoForm input[type="tel"] {
         min-height: 42px;
         font-size: 14px;
       }
@@ -779,7 +775,7 @@
 
       .buttons button {
         min-height: 44px;
-        font-size: 12px;
+        font-size: 12.5px;
       }
     }
 
@@ -793,30 +789,36 @@
         align-items: flex-start;
       }
 
-      .refresh-btn {
+      button.gps-refresh-btn {
         padding-right: 8px;
         padding-left: 8px;
-        font-size: 9px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        scroll-behavior: auto !important;
-        transition-duration: 0.01ms !important;
-      }
-
-      .refresh-btn.is-loading .refresh-icon {
-        animation-duration: 1.8s;
+        font-size: 10.5px;
       }
     }
   </style>
 </head>
-<body>
+<body class="attendance-page">
   <main class="card">
-    <div class="accent"></div>
+    <div class="card-topbar">
+      <div class="card-brand-tag">
+        <span class="card-brand-dot" aria-hidden="true"></span>
+        <span>GeoAttend • HKN 62</span>
+      </div>
+      <div class="theme-toggle-group" role="group" aria-label="Pengaturan Tema">
+        <button type="button" id="themeLightBtn" class="theme-toggle-btn" onclick="setTheme('light')" title="Mode Terang" aria-label="Mode Terang">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+        <button type="button" id="themeDarkBtn" class="theme-toggle-btn" onclick="setTheme('dark')" title="Mode Gelap" aria-label="Mode Gelap">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
     <img src="https://lh3.googleusercontent.com/d/1cl2HKmc_y_TYIvlQ81qh_ZVoelZD-eQ_" alt="Banner HKN 2026" class="banner">
 
     <section class="event-card" aria-label="Informasi Kegiatan">
@@ -884,7 +886,7 @@
             >
               <path
                 stroke-width="2"
-                stroke="#ffffff"
+                stroke="currentColor"
                 d="M13.5 3H12H8C6.34315 3 5 4.34315 5 6V18C5 19.6569 6.34315 21 8 21H11M13.5 3L19 8.625M13.5 3V7.625C13.5 8.17728 13.9477 8.625 14.5 8.625H19M19 8.625V11.8125"
                 stroke-linejoin="round"
                 stroke-linecap="round"
@@ -893,7 +895,7 @@
                 stroke-linejoin="round"
                 stroke-linecap="round"
                 stroke-width="2"
-                stroke="#ffffff"
+                stroke="currentColor"
                 d="M17 15V18M17 21V18M17 18H14M17 18H20"
               ></path>
             </svg>
@@ -904,8 +906,8 @@
       </div>
 
       <div class="map-head">
-        <label>Lokasi Anda : </label>
-        <button type="button" id="refreshGpsBtn" class="refresh-btn" onclick="refreshGPS()" aria-label="Refresh GPS">
+        <label>Lokasi Anda :</label>
+        <button type="button" id="refreshGpsBtn" class="nav-btn gps-refresh-btn" onclick="refreshGPS()" aria-label="Refresh GPS">
           <svg class="refresh-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M20 7v5h-5M4 17v-5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
             <path d="M5.6 9a7 7 0 0 1 11.7-2L20 12M4 12l2.7 5a7 7 0 0 0 11.7-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
@@ -934,7 +936,7 @@
       </div>
     </form>
 
-    <div id="status" role="status" aria-live="polite"></div>
+    <div id="status" class="form-status" role="status" aria-live="polite"></div>
     <div class="footer" id="versionDisplay">GeoAttend-HKN62 • Memuat versi...</div>
   </main>
 
@@ -954,6 +956,7 @@
 
     const MAX_FILE_BYTES = 15 * 1024 * 1024;
     const DIRECTORY_CACHE_KEY = "geoattend_hkn62_directory_v1";
+    const THEME_STORAGE_KEY = "geoattend_theme";
     let attendanceConfig = null;
     let participantDirectory = [];
     let map = null;
@@ -962,7 +965,24 @@
     let isSubmitting = false;
     let wasSuccessful = false;
 
+    function syncThemeButtons() {
+      const isDark = document.documentElement.classList.contains("dark");
+      document.getElementById("themeLightBtn").classList.toggle("is-active", !isDark);
+      document.getElementById("themeDarkBtn").classList.toggle("is-active", isDark);
+    }
+
+    function setTheme(mode) {
+      const isDark = mode === "dark";
+      document.documentElement.classList.toggle("dark", isDark);
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, isDark ? "dark" : "light");
+      } catch (e) {}
+      syncThemeButtons();
+    }
+
     window.addEventListener("DOMContentLoaded", async function() {
+      syncThemeButtons();
+
       document.getElementById("currentDate").textContent =
         "📅 " + new Date().toLocaleDateString("id-ID", {
           weekday:"long", year:"numeric", month:"long", day:"numeric"
@@ -993,7 +1013,6 @@
       if (rawPhone == null) return "";
       let phone = String(rawPhone).replace(/^'+/, "").trim();
       if (!phone) return "";
-      // Pulihkan nol di depan jika spreadsheet menyimpan nomor Indonesia (8xxxxxxxxxx) sebagai angka
       if (/^8\d{7,13}$/.test(phone)) {
         phone = "0" + phone;
       }
@@ -1035,9 +1054,7 @@
       participantDirectory = Array.from(mapByKey.values());
       try {
         localStorage.setItem(DIRECTORY_CACHE_KEY, JSON.stringify(participantDirectory));
-      } catch (e) {
-        // Abaikan jika storage penuh/diblokir
-      }
+      } catch (e) {}
     }
 
     function loadCachedDirectory() {
@@ -1047,9 +1064,7 @@
           const parsed = JSON.parse(raw);
           mergeParticipantDirectory(parsed);
         }
-      } catch (e) {
-        // Abaikan cache korup
-      }
+      } catch (e) {}
     }
 
     async function loadParticipantDirectory() {
@@ -1070,9 +1085,7 @@
             mergeParticipantDirectory(list);
             break;
           }
-        } catch (err) {
-          // Lanjut ke action fallback berikutnya
-        }
+        } catch (err) {}
       }
     }
 
@@ -1339,7 +1352,6 @@
 
       attendanceConfig = normalized;
       renderEventHeader(attendanceConfig);
-      console.log("Live attendance config:", attendanceConfig);
       return attendanceConfig;
     }
 
@@ -1405,8 +1417,8 @@
           fenceCircle.setRadius(attendanceConfig.radiusKm * 1000);
         } else {
           fenceCircle = L.circle(center, {
-            color:"#1b8a5a", fillColor:"#28a76f",
-            fillOpacity:.15, radius:attendanceConfig.radiusKm*1000
+            color:"#007376", fillColor:"#43B178",
+            fillOpacity:.16, radius:attendanceConfig.radiusKm*1000
           }).addTo(map);
         }
         const zoneTitle = attendanceConfig.locationName || "Zona absensi";
@@ -1542,8 +1554,6 @@
               " meter dari pusat lokasi. Batas maksimal " + limitM + " meter.");
             return;
           }
-        } else {
-          console.info("Geofencing OFF: submission allowed from any location.");
         }
 
         renderMapAt(userLat,userLng,16);
@@ -1562,7 +1572,6 @@
           longitude:userLng
         };
 
-        // Menggunakan text/plain agar terhindar dari CORS preflight OPTIONS di Google Apps Script
         const response = await fetch(GAS_WEB_APP_URL, {
           method: "POST",
           redirect: "follow",
