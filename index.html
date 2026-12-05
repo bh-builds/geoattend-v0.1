@@ -45,7 +45,7 @@
     .card {
       position: relative;
       width: min(100%, 432px);
-      overflow: hidden;
+      overflow: visible;
       padding: 18px 18px 16px;
       border: 1px solid var(--border);
       border-top: 2px solid var(--brand-teal);
@@ -237,9 +237,9 @@
 
     #geoForm label {
       display: block;
-      margin: 0 0 5px;
+      margin: 0 0 6px;
       color: var(--text-secondary);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 600;
     }
 
@@ -248,15 +248,16 @@
       display: block;
       width: 100%;
       min-width: 0;
-      min-height: 40px;
-      padding: 8px 11px;
+      min-height: 42px;
+      padding: 9px 12px;
       border: 1px solid var(--border-strong);
-      border-radius: var(--radius-sm);
+      border-radius: 10px;
       background: var(--input-bg);
       color: var(--text-main);
       font-family: var(--font-sans);
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 500;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
     }
 
     #geoForm input::placeholder {
@@ -265,47 +266,101 @@
       font-weight: 400;
     }
 
-    #geoForm input:focus-visible {
-      border-color: var(--primary-text);
-      box-shadow: 0 0 0 3px var(--focus-ring);
+    #geoForm input:focus-visible,
+    #geoForm input:focus {
+      outline: none;
+      border-color: var(--brand-teal);
+      box-shadow: 0 0 0 3.5px rgba(0, 115, 118, 0.16);
     }
 
-    /* Searchable Autocomplete Dropdown (Nama & NIP) */
+    html.dark #geoForm input:focus-visible,
+    html.dark #geoForm input:focus {
+      border-color: var(--brand-cyan);
+      box-shadow: 0 0 0 3.5px rgba(34, 211, 238, 0.18);
+    }
+
+    /* =========================================================
+       Searchable Autocomplete Input & Dropdown (Reference Style)
+       ========================================================= */
     .ac-wrap {
       position: relative;
     }
 
     #geoForm .ac-wrap input {
-      padding-right: 32px;
+      padding-left: 36px;
+      padding-right: 34px;
+      border-radius: 12px;
     }
 
     .ac-search-icon {
       position: absolute;
-      right: 10px;
+      left: 12px;
       top: 50%;
       transform: translateY(-50%);
-      width: 14px;
-      height: 14px;
+      width: 16px;
+      height: 16px;
       color: var(--text-muted);
       pointer-events: none;
+      transition: color 0.15s ease;
+    }
+
+    .ac-wrap:focus-within .ac-search-icon {
+      color: var(--text-secondary);
+    }
+
+    .ac-clear-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      padding: 0;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .ac-clear-btn.is-visible {
+      display: inline-flex;
+    }
+
+    .ac-clear-btn:hover {
+      background: var(--surface-subtle);
+      color: var(--text-main);
+    }
+
+    .ac-clear-btn svg {
+      width: 14px;
+      height: 14px;
     }
 
     .ac-list {
       position: absolute;
       left: 0;
       right: 0;
-      top: calc(100% + 4px);
-      z-index: 50;
+      top: calc(100% + 6px);
+      z-index: 60;
       display: none;
-      max-height: 210px;
+      max-height: 240px;
       overflow-y: auto;
       margin: 0;
-      padding: 4px;
+      padding: 0;
       list-style: none;
-      border: 1px solid var(--primary-border);
-      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
       background: var(--surface);
-      box-shadow: 0 12px 28px rgba(2, 6, 23, 0.16);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+    }
+
+    html.dark .ac-list {
+      box-shadow: 0 14px 34px rgba(2, 6, 23, 0.65);
     }
 
     .ac-list.is-open {
@@ -313,14 +368,14 @@
     }
 
     .ac-item {
-      padding: 7px 9px;
-      border-radius: var(--radius-sm);
+      padding: 12px 15px;
       cursor: pointer;
+      background: var(--surface);
       transition: background-color 0.12s ease;
     }
 
     .ac-item + .ac-item {
-      margin-top: 2px;
+      border-top: 1px solid var(--border);
     }
 
     .ac-item:hover,
@@ -330,27 +385,39 @@
 
     .ac-name {
       color: var(--text-main);
-      font-size: 12px;
+      font-size: 13.5px;
       font-weight: 700;
-      line-height: 1.3;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+      transition: color 0.12s ease;
     }
 
-    .ac-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 2px;
+    .ac-item:hover .ac-name,
+    .ac-item.is-active .ac-name {
+      color: var(--brand-teal);
+    }
+
+    html.dark .ac-item:hover .ac-name,
+    html.dark .ac-item.is-active .ac-name {
+      color: var(--brand-cyan);
+    }
+
+    .ac-nip {
+      margin-top: 3px;
       color: var(--text-muted);
-      font-size: 10.5px;
+      font-family: var(--font-mono);
+      font-size: 12px;
       font-weight: 500;
+      line-height: 1.3;
+      letter-spacing: 0.01em;
     }
 
+    /* No horizontal padding so typed text never gets extra spacing */
     .ac-mark {
-      padding: 0 3px;
-      border-radius: 3px;
-      background: var(--primary-light-hover);
-      color: var(--primary-text);
-      font-weight: 700;
+      padding: 0;
+      background: transparent;
+      color: inherit;
+      font-weight: 800;
     }
 
     .ac-filled-flash {
@@ -455,7 +522,7 @@
       font-weight: 600;
     }
 
-    /* Map header & GPS refresh button (reusing style.css .nav-btn aesthetics) */
+    /* Map header & GPS refresh button */
     .map-head {
       display: flex;
       grid-column: 1 / -1;
@@ -586,7 +653,7 @@
       opacity: 0.65;
     }
 
-    /* Inline form status bar (overrides style.css #status loader box) */
+    /* Inline form status bar */
     #status.form-status {
       display: block;
       min-height: 18px;
@@ -760,7 +827,7 @@
 
       #geoForm input[type="text"],
       #geoForm input[type="tel"] {
-        min-height: 42px;
+        min-height: 44px;
         font-size: 14px;
       }
 
@@ -847,24 +914,34 @@
 
     <form id="geoForm" novalidate>
       <div class="group full">
-        <label for="nama">Nama *</label>
+        <label for="nama">Nama Peserta *</label>
         <div class="ac-wrap">
-          <input type="text" id="nama" placeholder="Cari / masukkan nama lengkap" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="acListNama" required>
           <svg class="ac-search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
             <path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
           </svg>
+          <input type="text" id="nama" placeholder="Cari / masukkan nama lengkap" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="acListNama" required>
+          <button type="button" id="clearNamaBtn" class="ac-clear-btn" aria-label="Hapus pencarian nama" tabindex="-1">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </button>
           <ul id="acListNama" class="ac-list" role="listbox"></ul>
         </div>
       </div>
       <div class="group">
         <label for="nip">NIP *</label>
         <div class="ac-wrap">
-          <input type="text" id="nip" placeholder="Cari / masukkan NIP" inputmode="numeric" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="acListNip" required>
           <svg class="ac-search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
             <path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
           </svg>
+          <input type="text" id="nip" placeholder="Cari / masukkan NIP" inputmode="numeric" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="acListNip" required>
+          <button type="button" id="clearNipBtn" class="ac-clear-btn" aria-label="Hapus pencarian NIP" tabindex="-1">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </button>
           <ul id="acListNip" class="ac-list" role="listbox"></ul>
         </div>
       </div>
@@ -1007,7 +1084,7 @@
     });
 
     /* =========================================================
-       Searchable Autocomplete Directory (Nama, NIP, No Telp)
+       Searchable Autocomplete Directory (Nama & NIP Dropdown)
        ========================================================= */
     function formatPhoneAsText(rawPhone) {
       if (rawPhone == null) return "";
@@ -1102,11 +1179,25 @@
       return safeText.replace(new RegExp("(" + escapedQuery + ")", "ig"), '<span class="ac-mark">$1</span>');
     }
 
+    function syncClearButtons() {
+      const pairs = [
+        { inputId: "nama", btnId: "clearNamaBtn" },
+        { inputId: "nip", btnId: "clearNipBtn" }
+      ];
+      pairs.forEach(({ inputId, btnId }) => {
+        const inputEl = document.getElementById(inputId);
+        const btnEl = document.getElementById(btnId);
+        if (inputEl && btnEl) {
+          btnEl.classList.toggle("is-visible", inputEl.value.length > 0);
+        }
+      });
+    }
+
     function applyAutocompleteSelection(person) {
       const fields = [
-        { id: "nama", val: String(person.nama || "") },
-        { id: "nip", val: String(person.nip || "") },
-        { id: "timKerja", val: String(person.timKerja || "") },
+        { id: "nama", val: String(person.nama || "").trim() },
+        { id: "nip", val: String(person.nip || "").trim() },
+        { id: "timKerja", val: String(person.timKerja || "").trim() },
         { id: "noTelp", val: formatPhoneAsText(person.noTelp) }
       ];
 
@@ -1118,13 +1209,22 @@
         void el.offsetWidth;
         el.classList.add("ac-filled-flash");
       });
+
+      syncClearButtons();
     }
 
-    function attachAutocomplete(inputId, listId, primaryField) {
+    function attachAutocomplete(inputId, listId, clearBtnId, primaryField) {
       const input = document.getElementById(inputId);
       const list = document.getElementById(listId);
+      const clearBtn = document.getElementById(clearBtnId);
       let activeIndex = -1;
       let currentMatches = [];
+
+      const syncClearBtn = () => {
+        if (clearBtn) {
+          clearBtn.classList.toggle("is-visible", input.value.length > 0);
+        }
+      };
 
       const closeList = () => {
         list.classList.remove("is-open");
@@ -1132,7 +1232,18 @@
         activeIndex = -1;
       };
 
+      const updateActiveItem = () => {
+        const items = list.querySelectorAll(".ac-item");
+        items.forEach((el, idx) => {
+          el.classList.toggle("is-active", idx === activeIndex);
+          if (idx === activeIndex) {
+            el.scrollIntoView({ block: "nearest" });
+          }
+        });
+      };
+
       const renderMatches = () => {
+        syncClearBtn();
         const rawQuery = input.value.trim();
         if (rawQuery.length < 2 || participantDirectory.length === 0) {
           closeList();
@@ -1146,8 +1257,7 @@
           .filter(item => {
             const namaMatch = item.nama.toLowerCase().includes(q);
             const nipMatch = item.nip.toLowerCase().includes(qDigits);
-            const unitMatch = item.timKerja.toLowerCase().includes(q);
-            return namaMatch || nipMatch || unitMatch;
+            return namaMatch || nipMatch;
           })
           .sort((a, b) => {
             const aPrimary = (primaryField === "nip" ? a.nip : a.nama).toLowerCase();
@@ -1165,22 +1275,26 @@
         }
 
         list.innerHTML = "";
-        activeIndex = -1;
+        activeIndex = 0;
 
         currentMatches.forEach((person, idx) => {
           const li = document.createElement("li");
-          li.className = "ac-item";
+          li.className = "ac-item" + (idx === 0 ? " is-active" : "");
           li.setAttribute("role", "option");
           li.dataset.index = String(idx);
 
-          const metaParts = [];
-          if (person.nip) metaParts.push("NIP: " + highlightMatch(person.nip, rawQuery));
-          if (person.noTelp) metaParts.push("Telp: " + escapeHtml(formatPhoneAsText(person.noTelp)));
-          if (person.timKerja) metaParts.push(highlightMatch(person.timKerja, rawQuery));
+          const nipHtml = person.nip
+            ? '<div class="ac-nip">NIP: ' + highlightMatch(person.nip, rawQuery) + '</div>'
+            : "";
 
           li.innerHTML =
             '<div class="ac-name">' + highlightMatch(person.nama || "(Tanpa Nama)", rawQuery) + '</div>' +
-            (metaParts.length ? '<div class="ac-meta">' + metaParts.join(" • ") + '</div>' : "");
+            nipHtml;
+
+          li.addEventListener("mouseenter", function() {
+            activeIndex = idx;
+            updateActiveItem();
+          });
 
           li.addEventListener("mousedown", function(e) {
             e.preventDefault();
@@ -1195,15 +1309,15 @@
         input.setAttribute("aria-expanded", "true");
       };
 
-      const updateActiveItem = () => {
-        const items = list.querySelectorAll(".ac-item");
-        items.forEach((el, idx) => {
-          el.classList.toggle("is-active", idx === activeIndex);
-          if (idx === activeIndex) {
-            el.scrollIntoView({ block: "nearest" });
-          }
+      if (clearBtn) {
+        clearBtn.addEventListener("mousedown", function(e) {
+          e.preventDefault();
+          input.value = "";
+          syncClearBtn();
+          closeList();
+          input.focus();
         });
-      };
+      }
 
       input.addEventListener("input", renderMatches);
       input.addEventListener("focus", renderMatches);
@@ -1232,8 +1346,8 @@
 
     function initParticipantAutocomplete() {
       loadCachedDirectory();
-      attachAutocomplete("nama", "acListNama", "nama");
-      attachAutocomplete("nip", "acListNip", "nip");
+      attachAutocomplete("nama", "acListNama", "clearNamaBtn", "nama");
+      attachAutocomplete("nip", "acListNip", "clearNipBtn", "nip");
     }
 
     function updateFilePreview() {
@@ -1377,6 +1491,7 @@
       document.getElementById("popupModal").style.display = "none";
       if (wasSuccessful) {
         document.getElementById("geoForm").reset();
+        syncClearButtons();
         updateFilePreview();
         wasSuccessful = false;
         refreshGPS();
