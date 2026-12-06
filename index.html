@@ -94,9 +94,9 @@
     /* Banner & unified event hero card */
     .banner {
       display: block;
-      width: 100%;
+      width: 80%;
       height: auto;
-      margin: 0 0 14px;
+      margin: 0 auto 14px;
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       object-fit: contain;
@@ -1168,14 +1168,14 @@
 
     function escapeHtml(str) {
       return String(str).replace(/[&<>"']/g, ch => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", """: "&quot;", "'": "&#39;"
       }[ch]));
     }
 
     function highlightMatch(text, query) {
       const safeText = escapeHtml(text);
       if (!query) return safeText;
-      const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const escapedQuery = query.replace(/[.*+?^${}()|[\]\]/g, "\$&");
       return safeText.replace(new RegExp("(" + escapedQuery + ")", "ig"), '<span class="ac-mark">$1</span>');
     }
 
